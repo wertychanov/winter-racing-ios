@@ -22,8 +22,12 @@ workflows:
             build
       - name: Package IPA
         script: |
+          rm -rf build/ipa
           mkdir -p build/ipa/Payload
-          cp -r build/derived/Build/Products/Release-iphoneos/WinterRacing.app build/ipa/Payload/
-          cd build/ipa && zip -r WinterRacing.ipa Payload
+          APP_PATH=$(find build/derived/Build/Products/Release-iphoneos -maxdepth 1 -name "*.app" | head -n 1)
+          echo "Found app at: $APP_PATH"
+          cp -R "$APP_PATH" build/ipa/Payload/
+          cd build/ipa
+          zip -ry WinterRacing.ipa Payload
     artifacts:
       - build/ipa/WinterRacing.ipa
