@@ -1,50 +1,27 @@
 name: WinterRacing
 options:
+  bundleIdPrefix: com.vibecodefreak
   deploymentTarget:
     iOS: "16.0"
-  createIntermediateGroups: true
-  groupOrdering: [folders, files]
-configs:
-  Debug: debug
-  Release: release
-settings:
-  base:
-    SWIFT_VERSION: "5.9"
-    TARGETED_DEVICE_FAMILY: "1,2"
-    DEVELOPMENT_TEAM: ""
 targets:
   WinterRacing:
     type: application
     platform: iOS
-    deploymentTarget: "16.0"
     sources:
       - path: .
         excludes:
-          - Resources/**
-          - project.yml
-          - codemagic.yaml
-          - Info.plist
-          - README.md
-    resources:
+          - "**/*"
+          - ".*"
+          - ".*/**"
+        includes:
+          - "*.swift"
       - path: Resources
-    info:
-      path: Info.plist
-      properties:
-        CFBundleDisplayName: Winter Racing
-        CFBundleShortVersionString: "1.0"
-        CFBundleVersion: "1"
-        UILaunchScreen: {}
-        UIRequiresFullScreen: true
-        UISupportedInterfaceOrientations:
-          - UIInterfaceOrientationLandscapeLeft
-          - UIInterfaceOrientationLandscapeRight
+        type: folder
+        excludes:
+          - "**/.keep"
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.vibecodefreak.WinterRacing
-        GENERATE_INFOPLIST_FILE: NO
         INFOPLIST_FILE: Info.plist
-        CODE_SIGN_STYLE: Automatic
-        SWIFT_EMIT_LOC_STRINGS: YES
-    scheme:
-      gatherCoverageData: false
-      testTargets: []
+        PRODUCT_BUNDLE_IDENTIFIER: com.vibecodefreak.WinterRacing
+        TARGETED_DEVICE_FAMILY: "1"
+        SUPPORTS_MACCATALYST: NO
