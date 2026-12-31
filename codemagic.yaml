@@ -7,28 +7,27 @@ workflows:
       - name: Generate clean Xcode project
         script: |
           rm -rf WinterRacing.xcodeproj
-          brew install xcodegen
+          brew install xcodegen ldid
           xcodegen generate
-      - name: Build unsigned app
+      - name: Archive unsigned app
         script: |
           xcodebuild -project WinterRacing.xcodeproj \
             -scheme WinterRacing \
             -configuration Release \
             -sdk iphoneos \
-            -derivedDataPath build/derived \
+            -destination 'generic/platform=iOS' \
+            -archivePath build/WinterRacing.xcarchive \
             CODE_SIGN_IDENTITY="" \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGNING_ALLOWED=NO \
-            build
+            archive
       - name: Package IPA
         script: |
           rm -rf build/ipa
           mkdir -p build/ipa/Payload
-          APP_PATH=$(find build/derived/Build/Products/Release-iphoneos -maxdepth 1 -name "*.app" | head -n 1)
-          echo "Found app at: $APP_PATH"
-          codesign --force --deep --sign - "$APP_PATH"
-          cp -R "$APP_PATH" build/ipa/Payload/
+          cp -R build/WinterRacing.xcarchive/Products/Applications/WinterRacing.app build/ipa/Payload/
+          ldid -S build/ipa/Payload/WinterRacing.app/WinterRacing
           cd build/ipa
-          zip -ry WinterRacing.ipa Payload
+          zip -ry WinterRacing_signed.ipa Payload
     artifacts:
-      - build/ipa/WinterRacing.ipa
+      - build/ipa/WinterRacing_signed.ipa
