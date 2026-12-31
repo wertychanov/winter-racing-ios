@@ -10,11 +10,14 @@ targets:
     sources:
       - path: .
         excludes:
-          - "**/*"
           - ".*"
           - ".*/**"
-        includes:
-          - "*.swift"
+          - "Resources/**"
+          - "*.sample"
+          - "*.yml"
+          - "*.yaml"
+          - "*.md"
+          - "*.plist"
       - path: Resources
         type: folder
         excludes:
@@ -22,6 +25,8 @@ targets:
     settings:
       base:
         INFOPLIST_FILE: Info.plist
+        GENERATE_INFOPLIST_FILE: NO
         PRODUCT_BUNDLE_IDENTIFIER: com.vibecodefreak.WinterRacing
+        PRODUCT_NAME: WinterRacing
         TARGETED_DEVICE_FAMILY: "1"
         SUPPORTS_MACCATALYST: NO
