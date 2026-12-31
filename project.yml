@@ -8,23 +8,16 @@ targets:
     type: application
     platform: iOS
     sources:
-      - path: .
-        excludes:
-          - "Resources/**"
-          - "*.xcodeproj/**"
-          - "*.xcarchive/**"
-          - "build/**"
-          - ".*"
-          - ".*/**"
+      - path: AppSources
       - path: Resources
         type: folder
-        excludes:
-          - "**/.keep"
     settings:
       base:
         INFOPLIST_FILE: Info.plist
         GENERATE_INFOPLIST_FILE: NO
         PRODUCT_BUNDLE_IDENTIFIER: com.vibecodefreak.WinterRacing
         PRODUCT_NAME: WinterRacing
+        SDKROOT: iphoneos
+        SUPPORTED_PLATFORMS: iphoneos
         TARGETED_DEVICE_FAMILY: "1"
         SUPPORTS_MACCATALYST: NO
