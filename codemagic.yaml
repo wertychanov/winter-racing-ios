@@ -4,9 +4,13 @@ workflows:
     max_build_duration: 60
     instance_type: mac_mini_m2
     scripts:
-      - name: Generate clean Xcode project
+      - name: Prepare sources and generate Xcode project
         script: |
-          rm -rf WinterRacing.xcodeproj
+          rm -rf WinterRacing.xcodeproj AppSources
+          mkdir -p AppSources
+          find . -maxdepth 3 -name "*.swift" -exec cp {} AppSources/ \;
+          ls -la AppSources/
+          find Resources -name ".keep" -delete
           brew install xcodegen ldid
           xcodegen generate
       - name: Archive unsigned app
