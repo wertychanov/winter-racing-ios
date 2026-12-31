@@ -10,14 +10,12 @@ targets:
     sources:
       - path: .
         excludes:
+          - "Resources/**"
+          - "*.xcodeproj/**"
+          - "*.xcarchive/**"
+          - "build/**"
           - ".*"
           - ".*/**"
-          - "Resources/**"
-          - "*.sample"
-          - "*.yml"
-          - "*.yaml"
-          - "*.md"
-          - "*.plist"
       - path: Resources
         type: folder
         excludes:
