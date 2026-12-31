@@ -4,8 +4,9 @@ workflows:
     max_build_duration: 60
     instance_type: mac_mini_m2
     scripts:
-      - name: Install XcodeGen and generate project
+      - name: Clean sample files and generate Xcode project
         script: |
+          rm -f *.sample
           brew install xcodegen
           xcodegen generate
       - name: Build unsigned app
