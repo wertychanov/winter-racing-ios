@@ -3,30 +3,25 @@ workflows:
     name: Winter Racing iOS
     max_build_duration: 60
     instance_type: mac_mini_m2
-    environment:
-      xcode: latest
-      vars:
-        BUNDLE_ID: com.vibecodefreak.WinterRacing
-      ios_signing:
-        distribution_type: app_store
-        bundle_identifier: $BUNDLE_ID
     scripts:
-      - name: Install XcodeGen
-        script: |
-          brew install xcodegen || brew upgrade xcodegen
       - name: Generate Xcode project
         script: |
-          xcodegen generate --spec project.yml
-      - name: Build IPA
+          xcodegen generate
+      - name: Build unsigned app
         script: |
-          xcode-project build-ipa \
-            --project WinterRacing.xcodeproj \
-            --scheme WinterRacing \
-            --config Release
+          xcodebuild -project WinterRacing.xcodeproj \
+            -scheme WinterRacing \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build/derived \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+      - name: Package IPA
+        script: |
+          mkdir -p build/ipa/Payload
+          cp -r build/derived/Build/Products/Release-iphoneos/WinterRacing.app build/ipa/Payload/
+          cd build/ipa && zip -r WinterRacing.ipa Payload
     artifacts:
-      - build/ios/ipa/*.ipa
-      - /tmp/xcodebuild_logs/*.log
-    publishing:
-      email:
-        recipients:
-          - santabar1205@gmail.com
+      - build/ipa/WinterRacing.ipa
