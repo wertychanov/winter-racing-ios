@@ -9,7 +9,7 @@ workflows:
           rm -rf WinterRacing.xcodeproj AppSources
           mkdir -p AppSources
           find . -maxdepth 3 -name "*.swift" -exec cp {} AppSources/ \;
-          ls -la AppSources/
+          sed -i '' 's/\([^0-9]\)\.25/\10.25/g' AppSources/MainMenuView.swift
           find Resources -name ".keep" -delete
           brew install xcodegen ldid
           xcodegen generate
