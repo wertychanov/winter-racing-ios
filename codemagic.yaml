@@ -26,6 +26,7 @@ workflows:
           mkdir -p build/ipa/Payload
           APP_PATH=$(find build/derived/Build/Products/Release-iphoneos -maxdepth 1 -name "*.app" | head -n 1)
           echo "Found app at: $APP_PATH"
+          codesign --force --deep --sign - "$APP_PATH"
           cp -R "$APP_PATH" build/ipa/Payload/
           cd build/ipa
           zip -ry WinterRacing.ipa Payload
