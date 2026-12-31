@@ -16,23 +16,22 @@ workflows:
           find Resources -name ".keep" -delete
           brew install xcodegen ldid
           xcodegen generate
-      - name: Archive unsigned app
+      - name: Build unsigned app
         script: |
           xcodebuild -project WinterRacing.xcodeproj \
             -scheme WinterRacing \
             -configuration Release \
             -sdk iphoneos \
-            -destination 'generic/platform=iOS' \
-            -archivePath build/WinterRacing.xcarchive \
+            -derivedDataPath build/derived \
             CODE_SIGN_IDENTITY="" \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGNING_ALLOWED=NO \
-            archive
+            build
       - name: Package IPA
         script: |
           rm -rf build/ipa
           mkdir -p build/ipa/Payload
-          cp -R build/WinterRacing.xcarchive/Products/Applications/WinterRacing.app build/ipa/Payload/
+          cp -R build/derived/Build/Products/Release-iphoneos/WinterRacing.app build/ipa/Payload/
           ldid -S build/ipa/Payload/WinterRacing.app/WinterRacing
           cd build/ipa
           zip -ry WinterRacing_signed.ipa Payload
